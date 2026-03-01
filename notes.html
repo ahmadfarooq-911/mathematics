@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Notes & Resources - Matric Math Solutions</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .page-header {
+            padding: 140px 0 60px;
+            background: linear-gradient(to bottom, var(--bg-secondary), var(--bg-primary));
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .filter-bar {
+            background: var(--bg-secondary);
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            gap: 16px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .filter-btn {
+            padding: 8px 24px;
+            border-radius: 30px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .note-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all var(--transition-normal);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .note-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-color);
+        }
+
+        .note-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary-color);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .note-card h3 {
+            font-size: 1.25rem;
+            margin-top: 8px;
+        }
+
+        .note-footer {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <ion-icon name="calculator"></ion-icon>
+                Math<span>Solutions</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="chapters.html?class=9">9th Class</a>
+                <a href="chapters.html?class=10">10th Class</a>
+                <a href="notes.html" class="active">Notes</a>
+                <a href="pastpapers.html">Past Papers</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="theme-toggle"><ion-icon name="moon-outline"
+                        id="theme-icon"></ion-icon></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Important Notes & Resources</h1>
+                <p>Download comprehensive PDF notes, formulas, and cheat sheets to help you prepare.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+
+                <div class="filter-bar">
+                    <button class="filter-btn active">All Resources</button>
+                    <button class="filter-btn">9th Class</button>
+                    <button class="filter-btn">10th Class</button>
+                    <button class="filter-btn">Formulas</button>
+                </div>
+
+                <div class="notes-grid">
+                    <!-- Note Card 1 -->
+                    <div class="note-card">
+                        <div class="note-icon">
+                            <ion-icon name="book"></ion-icon>
+                        </div>
+                        <div>
+                            <span style="font-size: 0.8rem; font-weight: 600; color: var(--primary-color);">9TH
+                                CLASS</span>
+                            <h3>Complete Guide to Matrices</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px;">Summary and
+                                important theorems of Chapter 1.</p>
+                        </div>
+                        <div class="note-footer">
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">2.4 MB PDF</span>
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem;"><ion-icon
+                                    name="download-outline"></ion-icon> Download</button>
+                        </div>
+                    </div>
+
+                    <!-- Note Card 2 -->
+                    <div class="note-card">
+                        <div class="note-icon"
+                            style="background: rgba(16, 185, 129, 0.1); color: var(--success-color);">
+                            <ion-icon name="calculator"></ion-icon>
+                        </div>
+                        <div>
+                            <span style="font-size: 0.8rem; font-weight: 600; color: var(--success-color);">ALL
+                                CLASSES</span>
+                            <h3>Important Algebra Formulas</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px;">A quick review
+                                cheat-sheet for all algebraic formulas used in exams.</p>
+                        </div>
+                        <div class="note-footer">
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">1.1 MB PDF</span>
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem;"><ion-icon
+                                    name="download-outline"></ion-icon> Download</button>
+                        </div>
+                    </div>
+
+                    <!-- Note Card 3 -->
+                    <div class="note-card">
+                        <div class="note-icon" style="background: rgba(239, 68, 68, 0.1); color: var(--danger-color);">
+                            <ion-icon name="library"></ion-icon>
+                        </div>
+                        <div>
+                            <span style="font-size: 0.8rem; font-weight: 600; color: var(--danger-color);">10TH
+                                CLASS</span>
+                            <h3>Quadratic Equations Masterclass</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px;">Handwritten
+                                notes focusing on deriving the quadratic formula.</p>
+                        </div>
+                        <div class="note-footer">
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">4.8 MB PDF</span>
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem;"><ion-icon
+                                    name="download-outline"></ion-icon> Download</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

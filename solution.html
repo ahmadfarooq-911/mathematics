@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise Solutions - Matric Math Solutions</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <!-- KaTeX for Math -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .solution-header {
+            padding: 120px 0 40px;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .solution-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .actions-bar {
+            display: flex;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .question-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 32px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .q-header {
+            background: rgba(37, 99, 235, 0.05);
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border-color);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            color: var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .q-statement {
+            padding: 24px;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .q-solution {
+            padding: 24px;
+            background: var(--bg-primary);
+        }
+
+        .solution-step {
+            margin-bottom: 16px;
+        }
+
+        .final-answer {
+            margin-top: 24px;
+            padding: 16px;
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid #10b981;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .math-block {
+            overflow-x: auto;
+            padding: 12px 0;
+        }
+
+        .comments-section {
+            margin-top: 64px;
+            background: var(--bg-secondary);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .comment-input textarea {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            resize: vertical;
+            min-height: 100px;
+            margin-bottom: 16px;
+        }
+
+        .comment-input textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger-color);
+            padding: 24px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <ion-icon name="calculator"></ion-icon>
+                Math<span>Solutions</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="chapters.html?class=9" class="active">9th Class</a>
+                <a href="chapters.html?class=10">10th Class</a>
+                <a href="notes.html">Notes</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <ion-icon name="moon-outline" id="theme-icon"></ion-icon>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Solution Page Header -->
+        <section class="solution-header">
+            <div class="container">
+                <div class="breadcrumb" id="dynamic-breadcrumb">
+                    <a href="index.html">Home</a> <ion-icon name="chevron-forward-outline"></ion-icon>
+                    <span>Loading...</span>
+                </div>
+
+                <h1 id="dynamic-title">Exercise Solutions</h1>
+                <p id="dynamic-subtitle">Loading chapter details...</p>
+
+                <div class="actions-bar">
+                    <button class="btn btn-outline">
+                        <ion-icon name="download-outline"></ion-icon> Download PDF
+                    </button>
+                    <button class="btn btn-outline"
+                        style="border-color: var(--border-color); color: var(--text-secondary);">
+                        <ion-icon name="share-social-outline"></ion-icon> Share
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solutions Content -->
+        <section class="section" style="padding-top: 40px;">
+            <div class="container" style="max-width: 900px;">
+
+                <div id="solution-container">
+                    <!-- Dynamic content will be injected here via script.js -->
+                    <div style="text-align:center; padding: 40px; color: var(--text-muted);">
+                        <ion-icon name="refresh-outline"
+                            style="font-size: 2rem; animation: spin 2s linear infinite;"></ion-icon>
+                        <p>Loading solutions...</p>
+                    </div>
+                </div>
+
+                <!-- Comments Section -->
+                <div class="comments-section">
+                    <h3>Have a question about this exercise?</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 24px;">Ask your question below and our
+                        teachers will help you out!</p>
+
+                    <div class="comment-input">
+                        <textarea
+                            placeholder="Type your question here... e.g., 'Can someone explain Step 2 in Question 3?'"></textarea>
+                        <button class="btn btn-primary">Post Question</button>
+                    </div>
+
+                    <div style="margin-top: 40px; border-top: 1px solid var(--border-color); padding-top: 24px;">
+                        <div style="display: flex; gap: 16px; margin-bottom: 24px;">
+                            <div
+                                style="width: 48px; height: 48px; background: var(--primary-color); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-family: var(--font-heading);">
+                                AS
+                            </div>
+                            <div>
+                                <h4 style="margin-bottom: 4px;">Ali Student<span
+                                        style="color: var(--text-muted); font-size: 0.85rem; font-weight: normal; margin-left: 12px;">2
+                                        hours ago</span></h4>
+                                <p style="color: var(--text-secondary);">Sir, could you explain the rules for matrix
+                                    equality again?</p>
+
+                                <div
+                                    style="margin-top: 16px; background: rgba(37, 99, 235, 0.05); padding: 16px; border-radius: 8px; border-left: 3px solid var(--primary-color);">
+                                    <h5 style="margin-bottom: 4px; color: var(--primary-color);">Teacher Reply <ion-icon
+                                            name="checkmark-circle"></ion-icon></h5>
+                                    <p style="color: var(--text-secondary); font-size: 0.95rem;">Two matrices are equal
+                                        if and only if they have the same order and their corresponding entries are
+                                        equal.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Space -->
+    <div style="height: 100px;"></div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

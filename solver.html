@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quadratic Equation Solver - Matric Math Solutions</title>
+    <meta name="description" content="Step-by-step Urdu quadratic equation solver for 10th class math students.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <!-- MathJax for rendering equations -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .urdu-text {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            direction: rtl;
+        }
+
+        .solver-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .solver-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            z-index: 2;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.5rem;
+            font-family: var(--font-heading);
+            font-weight: 600;
+        }
+
+        .solver-input {
+            width: 80px;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            text-align: center;
+            transition: all var(--transition-fast);
+            font-family: var(--font-body);
+        }
+
+        .solver-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .solve-btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.25rem;
+            border-radius: 12px;
+            margin-bottom: 40px;
+        }
+
+        .results-area {
+            display: none;
+            text-align: right;
+            border-top: 1px solid var(--border-color);
+            padding-top: 40px;
+        }
+
+        .results-area.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .step {
+            margin-bottom: 24px;
+            padding: 24px;
+            background: var(--bg-primary);
+            border-radius: 16px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .step.final-answer {
+            border-left: none;
+            border-right: 4px solid var(--accent-color);
+            background: rgba(14, 165, 233, 0.05);
+        }
+
+        .step-title {
+            font-size: 1.25rem;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .math-display {
+            font-size: 1.5rem;
+            overflow-x: auto;
+            text-align: center;
+            margin: 16px 0;
+            padding: 16px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            color: var(--text-primary);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-header {
+            padding: 160px 0 60px;
+            text-align: center;
+            position: relative;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <ion-icon name="calculator"></ion-icon>
+                Math<span>Solutions</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="chapters.html?class=9">9th Class</a>
+                <a href="chapters.html?class=10">10th Class</a>
+                <a href="notes.html">Notes</a>
+                <a href="pastpapers.html">Past Papers</a>
+                <a href="solver.html" class="active text-gradient">Smart Solver</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <ion-icon name="moon-outline" id="theme-icon"></ion-icon>
+                </button>
+                <button class="icon-btn mobile-menu-btn" aria-label="Menu">
+                    <ion-icon name="menu-outline"></ion-icon>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section class="page-header">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="container">
+                <div class="badge">Mathematical Tools</div>
+                <h1 class="urdu-text">دو درجی مساوات حل کریں</h1>
+                <p>Quadratic Equation Step-by-Step Solver</p>
+                <div class="math-display">\[ ax^2 + bx + c = 0 \]</div>
+            </div>
+        </section>
+
+        <section class="section pt-0">
+            <div class="container solver-container">
+                <div class="solver-card">
+                    <div class="input-group" dir="ltr">
+                        <div class="input-wrapper">
+                            <input type="number" id="coeff-a" class="solver-input" placeholder="a" value="1">
+                            <span>\(x^2\)</span>
+                        </div>
+                        <div class="input-wrapper">
+                            <span>+</span>
+                            <input type="number" id="coeff-b" class="solver-input" placeholder="b" value="-5">
+                            <span>\(x\)</span>
+                        </div>
+                        <div class="input-wrapper">
+                            <span>+</span>
+                            <input type="number" id="coeff-c" class="solver-input" placeholder="c" value="6">
+                            <span>\(= 0\)</span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary solve-btn urdu-text" onclick="solveQuadratic()">
+                        <ion-icon name="flash-outline"></ion-icon> مساوات حل کریں
+                    </button>
+
+                    <div id="results" class="results-area urdu-text">
+                        <!-- Content dynamically injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <ion-icon name="calculator"></ion-icon>
+                        Math<span>Solutions</span>
+                    </a>
+                    <p>Providing the highest quality, step-by-step mathematical solutions for Matric students in
+                        Pakistan.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="chapters.html?class=9">9th Class Solutions</a></li>
+                        <li><a href="chapters.html?class=10">10th Class Solutions</a></li>
+                        <li><a href="solver.html">Smart Solver</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="pastpapers.html">Past Papers</a></li>
+                        <li><a href="notes.html">Important Notes</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Matric Math Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function solveQuadratic() {
+            const aRaw = document.getElementById('coeff-a').value;
+            const bRaw = document.getElementById('coeff-b').value;
+            const cRaw = document.getElementById('coeff-c').value;
+            const resultsDiv = document.getElementById('results');
+
+            if (!aRaw || !bRaw || !cRaw) {
+                alert("براہ کرم تمام قیمتیں درج کریں۔ (Please enter all values)");
+                return;
+            }
+
+            const a = parseFloat(aRaw);
+            const b = parseFloat(bRaw);
+            const c = parseFloat(cRaw);
+
+            if (a === 0) {
+                alert("a کی قیمت 0 نہیں ہو سکتی۔ یہ دو درجی مساوات نہیں ہے۔ (a cannot be 0)");
+                return;
+            }
+
+            // Calculate Discriminant
+            const discriminant = (b * b) - (4 * a * c);
+            const twoA = 2 * a;
+
+            // Format numbers nicely (handle negative signs for formula display)
+            const bStr = b < 0 ? `(${b})` : b;
+            const aStr = a < 0 ? `(${a})` : a;
+            const cStr = c < 0 ? `(${c})` : c;
+            const negB = -b;
+
+            let stepsHTML = `
+                <div class="step">
+                    <h3 class="step-title">1. دو درجی فارمولا</h3>
+                    <div class="math-display">\\[ x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\]</div>
+                </div>
+
+                <div class="step">
+                    <h3 class="step-title">2. قیمتیں درج کرنے سے</h3>
+                    <p>ہماری مساوات: \\[ ${a}x^2 ${b >= 0 ? '+' : ''} ${b}x ${c >= 0 ? '+' : ''} ${c} = 0 \\]</p>
+                    <p>یہاں: \(a = ${a}, b = ${b}, c = ${c}\)</p>
+                    <div class="math-display">\\[ x = \\frac{-${bStr} \\pm \\sqrt{${bStr}^2 - 4(${aStr})(${cStr})}}{2(${aStr})} \\]</div>
+                </div>
+
+                <div class="step">
+                    <h3 class="step-title">3. فرق کنندہ (Discriminant) معلوم کریں</h3>
+                    <div class="math-display">\\[ \\text{Discriminant} = ${bStr}^2 - 4(${aStr})(${cStr}) \\]</div>
+                    <div class="math-display">\\[ = ${b * b} - (${4 * a * c}) \\]</div>
+                    <div class="math-display">\\[ = ${discriminant} \\]</div>
+                </div>
+            `;
+
+            // Case Logic
+            if (discriminant > 0) {
+                const sqrtDisc = Math.sqrt(discriminant);
+                const isPerfectSquare = Number.isInteger(sqrtDisc);
+                const x1 = (-b + sqrtDisc) / (2 * a);
+                const x2 = (-b - sqrtDisc) / (2 * a);
+
+                let mathSteps = isPerfectSquare
+                    ? `\\[ x = \\frac{${negB} \\pm ${sqrtDisc}}{${twoA}} \\]`
+                    : `\\[ x = \\frac{${negB} \\pm \\sqrt{${discriminant}}}{${twoA}} \\]`;
+
+                stepsHTML += `
+                    <div class="step">
+                        <h3 class="step-title">4. جزر معلوم کریں (دو مختلف حقیقی حل)</h3>
+                        <p>چونکہ فرق کنندہ مثبت ہے (${discriminant} > 0)، مساوات کے دو حقیقی حل ہوں گے۔</p>
+                        <div class="math-display">${mathSteps}</div>
+                    </div>
+                `;
+
+                if (isPerfectSquare) {
+                    stepsHTML += `
+                        <div class="step final-answer">
+                            <h3 class="step-title">جواب (Roots):</h3>
+                            <div class="math-display" style="display:flex; justify-content:space-around;">
+                                <div>\\[ x = \\frac{${negB} + ${sqrtDisc}}{${twoA}} = ${formatNum(x1)} \\]</div>
+                                <div>\\[ x = \\frac{${negB} - ${sqrtDisc}}{${twoA}} = ${formatNum(x2)} \\]</div>
+                            </div>
+                            <h2 style="text-align:center; color: var(--primary-color);">حل سیٹ: {${formatNum(x1)}, ${formatNum(x2)}}</h2>
+                        </div>
+                    `;
+                } else {
+                    stepsHTML += `
+                        <div class="step final-answer">
+                            <h3 class="step-title">جواب (Roots):</h3>
+                            <div class="math-display" style="display:flex; justify-content:space-around;">
+                                <div>\\[ x = ${formatNum(x1)} \\dots \\]</div>
+                                <div>\\[ x = ${formatNum(x2)} \\dots \\]</div>
+                            </div>
+                            <h2 style="text-align:center; color: var(--primary-color);">حل سیٹ: \\{ \\(\\frac{${negB} + \\sqrt{${discriminant}}}{${twoA}}\\), \\(\\frac{${negB} - \\sqrt{${discriminant}}}{${twoA}}\\) \\}</h2>
+                        </div>
+                    `;
+                }
+            } else if (discriminant === 0) {
+                const x = -b / (2 * a);
+                stepsHTML += `
+                    <div class="step">
+                        <h3 class="step-title">4. جزر معلوم کریں (مکرر اور حقیقی حل)</h3>
+                        <p>چونکہ فرق کنندہ صفر ہے، مساوات کا صرف ایک حقیقی (اور مکرر) حل ہوگا۔</p>
+                        <div class="math-display">\\[ x = \\frac{${negB} \\pm 0}{${twoA}} \\]</div>
+                    </div>
+                    <div class="step final-answer">
+                        <h3 class="step-title">جواب:</h3>
+                        <div class="math-display">\\[ x = ${formatNum(x)} \\]</div>
+                        <h2 style="text-align:center; color: var(--primary-color);">حل سیٹ: {${formatNum(x)}}</h2>
+                    </div>
+                `;
+            } else {
+                stepsHTML += `
+                    <div class="step final-answer">
+                        <h3 class="step-title">جواب (خیالی / Imaginary Roots):</h3>
+                        <p>چونکہ فرق کنندہ منفی ہے (${discriminant} < 0)، اس مساوات کا کوئی حقیقی حل نہیں ہے (خیالی جزر ہوں گے)۔</p>
+                        <div class="math-display">\\[ x = \\frac{${negB} \\pm \\sqrt{${Math.abs(discriminant)}}i}{${twoA}} \\]</div>
+                    </div>
+                `;
+            }
+
+            resultsDiv.innerHTML = stepsHTML;
+            resultsDiv.classList.add('active');
+
+            // Re-render MathJax
+            if (window.MathJax) {
+                window.MathJax.typesetPromise([resultsDiv]);
+            }
+        }
+
+        function formatNum(num) {
+            return Number.isInteger(num) ? num : num.toFixed(3);
+        }
+    </script>
+</body>
+
+</html>

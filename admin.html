@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Matric Math Solutions</title>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <style>
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --primary-color: #2563eb;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --border-color: #e2e8f0;
+            --sidebar-width: 260px;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --primary-color: #3b82f6;
+            --border-color: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .brand {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 48px;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary-color);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 32px 48px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-secondary);
+            padding: 8px 16px;
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Dashboard Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-icon.blue {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary-color);
+        }
+
+        .stat-icon.green {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+        }
+
+        .stat-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+        }
+
+        .stat-info p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* Quick Actions Panel */
+        .panel {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: inherit;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .btn-icon.edit {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary-color);
+        }
+
+        .btn-icon.delete {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger-color);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="index.html" class="brand">
+            <ion-icon name="calculator"></ion-icon>
+            Math<span>Admin</span>
+        </a>
+
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active"><ion-icon name="grid-outline"></ion-icon> Dashboard</a>
+            <a href="#" class="nav-item"><ion-icon name="list-outline"></ion-icon> Manage Chapters</a>
+            <a href="#" class="nav-item"><ion-icon name="document-text-outline"></ion-icon> Add Questions</a>
+            <a href="#" class="nav-item"><ion-icon name="cloud-upload-outline"></ion-icon> Upload PDFs</a>
+            <a href="#" class="nav-item"><ion-icon name="settings-outline"></ion-icon> Settings</a>
+            <a href="index.html" class="nav-item" style="margin-top: auto;"><ion-icon name="log-out-outline"></ion-icon>
+                Back to Site</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="header">
+            <h1>Admin Dashboard</h1>
+            <div class="user-profile">
+                <div
+                    style="width: 32px; height: 32px; background: var(--primary-color); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600;">
+                    A</div>
+                <span style="font-weight: 500;">Admin User</span>
+            </div>
+        </header>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue"><ion-icon name="book"></ion-icon></div>
+                <div class="stat-info">
+                    <h3>24</h3>
+                    <p>Total Chapters</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green"><ion-icon name="document-text"></ion-icon></div>
+                <div class="stat-info">
+                    <h3>845</h3>
+                    <p>Questions Added</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon blue"><ion-icon name="cloud-download"></ion-icon></div>
+                <div class="stat-info">
+                    <h3>42</h3>
+                    <p>PDFs Uploaded</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add New Question Panel -->
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Add / Edit Question</h2>
+                <button class="btn btn-outline">Clear Form</button>
+            </div>
+
+            <form>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Class</label>
+                        <select class="form-control">
+                            <option>9th Class</option>
+                            <option>10th Class</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Chapter</label>
+                        <select class="form-control">
+                            <option>1. Matrices and Determinants</option>
+                            <option>2. Real and Complex Numbers</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Exercise</label>
+                        <select class="form-control">
+                            <option>Ex 1.1</option>
+                            <option>Ex 1.2</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Question Number / Title</label>
+                    <input type="text" class="form-control" placeholder="e.g. Question 1 (i)">
+                </div>
+
+                <div class="form-group">
+                    <label>Question Statement (LaTeX Supported `$$...$$`)</label>
+                    <textarea class="form-control" rows="3" placeholder="Enter question statement..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Step-by-Step Solution (LaTeX Supported)</label>
+                    <textarea class="form-control" rows="6" placeholder="Enter full solution..."></textarea>
+                </div>
+
+                <div style="display: flex; gap: 16px; margin-top: 32px;">
+                    <button type="button" class="btn btn-primary"><ion-icon name="save-outline"></ion-icon> Save
+                        Question</button>
+                    <button type="button" class="btn btn-outline"><ion-icon name="document-attach-outline"></ion-icon>
+                        Attach PDF</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Recent Questions List -->
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Recent Questions</h2>
+                <button class="btn btn-primary"><ion-icon name="add-outline"></ion-icon> New</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>Exercise</th>
+                        <th>Question</th>
+                        <th>Date Added</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>9th Class</td>
+                        <td>Ex 1.1</td>
+                        <td>Question 1 : Find order of...</td>
+                        <td>Today, 10:45 AM</td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="btn-icon edit"><ion-icon name="pencil"></ion-icon></button>
+                                <button class="btn-icon delete"><ion-icon name="trash"></ion-icon></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>9th Class</td>
+                        <td>Ex 1.1</td>
+                        <td>Question 2 : Equal matrices...</td>
+                        <td>Yesterday, 2:30 PM</td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="btn-icon edit"><ion-icon name="pencil"></ion-icon></button>
+                                <button class="btn-icon delete"><ion-icon name="trash"></ion-icon></button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+</body>
+
+</html>

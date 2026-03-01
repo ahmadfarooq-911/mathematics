@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9th Class Math Chapters - Matric Math Solutions</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Ionicons for Icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-header {
+            padding: 140px 0 60px;
+            background: linear-gradient(to bottom, var(--bg-secondary), var(--bg-primary));
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 32px;
+            margin-top: -30px;
+            padding-bottom: 80px;
+        }
+
+        .chapter-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            padding: 32px;
+            transition: all var(--transition-normal);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chapter-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+            border-color: var(--primary-color);
+        }
+
+        .chap-number {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .chapter-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .exercises-list {
+            margin-top: 24px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+            gap: 12px;
+        }
+
+        .ex-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all var(--transition-fast);
+        }
+
+        .ex-link:hover {
+            background: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+        }
+
+        .chapter-footer {
+            margin-top: auto;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chapter-footer a {
+            color: var(--primary-color);
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Navigation (Same as index.html) -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <ion-icon name="calculator"></ion-icon>
+                Math<span>Solutions</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="chapters.html?class=9" class="active">9th Class</a>
+                <a href="chapters.html?class=10">10th Class</a>
+                <a href="notes.html">Notes</a>
+                <a href="pastpapers.html">Past Papers</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn" aria-label="Search">
+                    <ion-icon name="search-outline"></ion-icon>
+                </button>
+                <button class="icon-btn" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <ion-icon name="moon-outline" id="theme-icon"></ion-icon>
+                </button>
+                <button class="icon-btn mobile-menu-btn" aria-label="Menu">
+                    <ion-icon name="menu-outline"></ion-icon>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <div class="badge"
+                    style="display:inline-block; padding: 6px 16px; background: rgba(37, 99, 235, 0.1); color: var(--primary-color); border-radius: 20px; font-weight: 600; margin-bottom: 24px;">
+                    Punjab Board</div>
+                <h1>9th Class Math Chapters</h1>
+                <p>Complete chapter-wise solutions for 9th Class Mathematics. Select an exercise to view step-by-step
+                    solutions.</p>
+            </div>
+        </section>
+
+        <!-- Chapter Grid -->
+        <section class="section">
+            <div class="container chapter-grid">
+
+                <!-- Chapter 1 -->
+                <div class="chapter-card">
+                    <div class="chap-number">Chapter 1</div>
+                    <h3>Matrices and Determinants</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">Introduction to matrices, types of
+                        matrices, addition, subtraction, and multiplication.</p>
+
+                    <div class="exercises-list">
+                        <a href="solution.html?class=9&ch=1&ex=1.1" class="ex-link">Ex 1.1</a>
+                        <a href="solution.html?class=9&ch=1&ex=1.2" class="ex-link">Ex 1.2</a>
+                        <a href="solution.html?class=9&ch=1&ex=1.3" class="ex-link">Ex 1.3</a>
+                        <a href="solution.html?class=9&ch=1&ex=1.4" class="ex-link">Ex 1.4</a>
+                        <a href="solution.html?class=9&ch=1&ex=1.5" class="ex-link">Ex 1.5</a>
+                        <a href="solution.html?class=9&ch=1&ex=1.6" class="ex-link">Ex 1.6</a>
+                    </div>
+
+                    <div class="chapter-footer">
+                        <span style="font-size: 0.85rem; color: var(--text-muted);"><ion-icon
+                                name="document-text-outline" style="vertical-align: middle;"></ion-icon> 6
+                            Exercises</span>
+                        <a href="#">Review Ex <ion-icon name="arrow-forward-outline"></ion-icon></a>
+                    </div>
+                </div>
+
+                <!-- Chapter 2 -->
+                <div class="chapter-card">
+                    <div class="chap-number">Chapter 2</div>
+                    <h3>Real and Complex Numbers</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">Properties of real numbers, radicals,
+                        radicands, and complex numbers.</p>
+
+                    <div class="exercises-list">
+                        <a href="solution.html?class=9&ch=2&ex=2.1" class="ex-link">Ex 2.1</a>
+                        <a href="solution.html?class=9&ch=2&ex=2.2" class="ex-link">Ex 2.2</a>
+                        <a href="solution.html?class=9&ch=2&ex=2.3" class="ex-link">Ex 2.3</a>
+                        <a href="solution.html?class=9&ch=2&ex=2.4" class="ex-link">Ex 2.4</a>
+                        <a href="solution.html?class=9&ch=2&ex=2.5" class="ex-link">Ex 2.5</a>
+                        <a href="solution.html?class=9&ch=2&ex=2.6" class="ex-link">Ex 2.6</a>
+                    </div>
+
+                    <div class="chapter-footer">
+                        <span style="font-size: 0.85rem; color: var(--text-muted);"><ion-icon
+                                name="document-text-outline" style="vertical-align: middle;"></ion-icon> 6
+                            Exercises</span>
+                        <a href="#">Review Ex <ion-icon name="arrow-forward-outline"></ion-icon></a>
+                    </div>
+                </div>
+
+                <!-- Chapter 3 -->
+                <div class="chapter-card">
+                    <div class="chap-number">Chapter 3</div>
+                    <h3>Logarithms</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">Scientific notation, laws of
+                        logarithms, and application of logarithms.</p>
+
+                    <div class="exercises-list">
+                        <a href="solution.html?class=9&ch=3&ex=3.1" class="ex-link">Ex 3.1</a>
+                        <a href="solution.html?class=9&ch=3&ex=3.2" class="ex-link">Ex 3.2</a>
+                        <a href="solution.html?class=9&ch=3&ex=3.3" class="ex-link">Ex 3.3</a>
+                        <a href="solution.html?class=9&ch=3&ex=3.4" class="ex-link">Ex 3.4</a>
+                    </div>
+
+                    <div class="chapter-footer">
+                        <span style="font-size: 0.85rem; color: var(--text-muted);"><ion-icon
+                                name="document-text-outline" style="vertical-align: middle;"></ion-icon> 4
+                            Exercises</span>
+                        <a href="#">Review Ex <ion-icon name="arrow-forward-outline"></ion-icon></a>
+                    </div>
+                </div>
+
+                <!-- Chapter 4 -->
+                <div class="chapter-card">
+                    <div class="chap-number">Chapter 4</div>
+                    <h3>Algebraic Expressions</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">Algebraic formulas and applications.
+                    </p>
+
+                    <div class="exercises-list">
+                        <a href="solution.html?class=9&ch=4&ex=4.1" class="ex-link">Ex 4.1</a>
+                        <a href="solution.html?class=9&ch=4&ex=4.2" class="ex-link">Ex 4.2</a>
+                        <a href="solution.html?class=9&ch=4&ex=4.3" class="ex-link">Ex 4.3</a>
+                        <a href="solution.html?class=9&ch=4&ex=4.4" class="ex-link">Ex 4.4</a>
+                    </div>
+
+                    <div class="chapter-footer">
+                        <span style="font-size: 0.85rem; color: var(--text-muted);"><ion-icon
+                                name="document-text-outline" style="vertical-align: middle;"></ion-icon> 4
+                            Exercises</span>
+                        <a href="#">Review Ex <ion-icon name="arrow-forward-outline"></ion-icon></a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (Same as index.html) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <ion-icon name="calculator"></ion-icon>
+                        Math<span>Solutions</span>
+                    </a>
+                    <p>Providing the highest quality, step-by-step mathematical solutions for Matric students in
+                        Pakistan.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Matric Math Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

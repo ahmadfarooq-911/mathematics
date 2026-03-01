@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Past Papers - Matric Math Solutions</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .page-header {
+            padding: 140px 0 60px;
+            background: linear-gradient(to bottom, var(--bg-secondary), var(--bg-primary));
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 40px;
+        }
+
+        .paper-filters {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .paper-select {
+            padding: 12px 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            min-width: 200px;
+            cursor: pointer;
+        }
+
+        .paper-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .paper-item {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all var(--transition-normal);
+        }
+
+        .paper-item:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .paper-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .year-badge {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+        }
+
+        .paper-details h3 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .paper-details p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .paper-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-primary);
+        }
+
+        .btn-action.download {
+            background: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+        }
+
+        .btn-action.download:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-action.solution {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-action.solution:hover {
+            background: var(--primary-color);
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <ion-icon name="calculator"></ion-icon>
+                Math<span>Solutions</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="chapters.html?class=9">9th Class</a>
+                <a href="chapters.html?class=10">10th Class</a>
+                <a href="notes.html">Notes</a>
+                <a href="pastpapers.html" class="active">Past Papers</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="theme-toggle"><ion-icon name="moon-outline"
+                        id="theme-icon"></ion-icon></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1 style="font-size: 3rem; margin-bottom: 16px;">Past Papers</h1>
+                <p style="color: var(--text-secondary); font-size: 1.1rem;">Download official board papers and access
+                    complete step-by-step solutions.</p>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top: 0;">
+            <div class="container" style="max-width: 900px;">
+
+                <div class="paper-filters">
+                    <select class="paper-select">
+                        <option>Class (All)</option>
+                        <option>9th Class</option>
+                        <option>10th Class</option>
+                    </select>
+
+                    <select class="paper-select">
+                        <option>Board (All)</option>
+                        <option>Lahore Board</option>
+                        <option>Gujranwala Board</option>
+                        <option>Rawalpindi Board</option>
+                        <option>Faisalabad Board</option>
+                    </select>
+
+                    <select class="paper-select">
+                        <option>Year (All)</option>
+                        <option>2024</option>
+                        <option>2023</option>
+                        <option>2022</option>
+                    </select>
+                </div>
+
+                <div class="paper-list">
+
+                    <!-- Paper Item -->
+                    <div class="paper-item">
+                        <div class="paper-info">
+                            <div class="year-badge">2024</div>
+                            <div class="paper-details">
+                                <h3>Lahore Board - 9th Class Math (Science Group)</h3>
+                                <p>Morning & Evening Shift Papers (Group I & II)</p>
+                            </div>
+                        </div>
+                        <div class="paper-actions">
+                            <button class="btn-action solution"><ion-icon name="flask-outline"></ion-icon> View
+                                Solution</button>
+                            <button class="btn-action download"><ion-icon name="download-outline"></ion-icon> Download
+                                PDF</button>
+                        </div>
+                    </div>
+
+                    <!-- Paper Item -->
+                    <div class="paper-item">
+                        <div class="paper-info">
+                            <div class="year-badge">2024</div>
+                            <div class="paper-details">
+                                <h3>Gujranwala Board - 10th Class Math (Science Group)</h3>
+                                <p>Morning & Evening Shift Papers (Group I & II)</p>
+                            </div>
+                        </div>
+                        <div class="paper-actions">
+                            <button class="btn-action solution"><ion-icon name="flask-outline"></ion-icon> View
+                                Solution</button>
+                            <button class="btn-action download"><ion-icon name="download-outline"></ion-icon> Download
+                                PDF</button>
+                        </div>
+                    </div>
+
+                    <!-- Paper Item -->
+                    <div class="paper-item">
+                        <div class="paper-info">
+                            <div class="year-badge">2023</div>
+                            <div class="paper-details">
+                                <h3>Lahore Board - 9th Class Math (Science Group)</h3>
+                                <p>Morning & Evening Shift Papers (Group I & II)</p>
+                            </div>
+                        </div>
+                        <div class="paper-actions">
+                            <button class="btn-action solution"><ion-icon name="flask-outline"></ion-icon> View
+                                Solution</button>
+                            <button class="btn-action download"><ion-icon name="download-outline"></ion-icon> Download
+                                PDF</button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
